@@ -1,0 +1,17 @@
+<tr>
+    <td>{{ sesion.fecha }}</td>
+    <td>{{ alumno.complete_name if alumno else '(alumno eliminado)' }}</td>
+    <td>{{ materia.nombre if materia else '(materia eliminada)' }}</td>
+    <td><span class="progreso-badge">{{ sesion.progreso_general }}/5</span></td>
+    <td class="acciones">
+        <button class="bt-tool" onclick="window.location='{{ url_for('sesiones.see', id=sesion.safe_id) }}'">
+            <img src="{{ url_for('static', filename='see.svg') }}" width="16" alt="Ver" />
+        </button>
+        <button class="bt-tool" onclick="window.location='{{ url_for('sesiones.edit', id=sesion.safe_id) }}'">
+            <img src="{{ url_for('static', filename='edit.svg') }}" width="16" alt="Editar" />
+        </button>
+        <button class="bt-tool bt-delete" onclick="window.location='{{ url_for('sesiones.delete', id=sesion.safe_id) }}'">
+            <img src="{{ url_for('static', filename='delete.svg') }}" width="16" alt="Borrar" />
+        </button>
+    </td>
+</tr>

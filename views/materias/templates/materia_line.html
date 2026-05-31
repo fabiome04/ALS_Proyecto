@@ -1,0 +1,16 @@
+<tr>
+    <td><strong>{{ materia.nombre }}</strong></td>
+    <td>{{ materia.nivel }}</td>
+    <td>{{ materia.descripcion[:60] }}{% if materia.descripcion | length > 60 %}…{% endif %}</td>
+    <td class="acciones">
+        <button class="bt-tool" onclick="window.location='{{ url_for('materias.see', id=materia.safe_id) }}'">
+            <img src="{{ url_for('static', filename='see.svg') }}" width="16" alt="Ver" />
+        </button>
+        <button class="bt-tool" onclick="window.location='{{ url_for('materias.edit', id=materia.safe_id) }}'">
+            <img src="{{ url_for('static', filename='edit.svg') }}" width="16" alt="Editar" />
+        </button>
+        <button class="bt-tool bt-delete" onclick="window.location='{{ url_for('materias.delete', id=materia.safe_id) }}'">
+            <img src="{{ url_for('static', filename='delete.svg') }}" width="16" alt="Borrar" />
+        </button>
+    </td>
+</tr>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ AppInfo.title() }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pico.classless.min.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='tutortrack.css') }}" />
+</head>
+<body>
+<header>
+    <nav>
+        <ul>
+            <li>
+                <button class="bt-nav" onclick="window.location='{{ url_for('index') }}'">
+                    <img src="{{ url_for('static', filename='home.svg') }}" width="18" alt="Inicio" />
+                    <strong>{{ AppInfo.name() }}</strong>
+                </button>
+            </li>
+        </ul>
+        <ul>
+            {% if usr %}
+            <li>
+                <button class="bt-nav" onclick="window.location='{{ url_for('alumnos.list_all') }}'">
+                    <img src="{{ url_for('alumnos.static', filename='alumno.svg') }}" width="18" alt="Alumnos" />
+                    Alumnos
+                </button>
+            </li>
+            <li>
+                <button class="bt-nav" onclick="window.location='{{ url_for('materias.list_all') }}'">
+                    <img src="{{ url_for('materias.static', filename='materia.svg') }}" width="18" alt="Materias" />
+                    Materias
+                </button>
+            </li>
+            <li>
+                <button class="bt-nav" onclick="window.location='{{ url_for('sesiones.list_all') }}'">
+                    <img src="{{ url_for('sesiones.static', filename='sesion.svg') }}" width="18" alt="Sesiones" />
+                    Sesiones
+                </button>
+            </li>
+            <li>
+                <button class="bt-nav bt-logout" onclick="window.location='{{ url_for('users.logout') }}'">
+                    <img src="{{ url_for('static', filename='logout.svg') }}" width="18" alt="Salir" />
+                    <small>{{ usr.email }}</small>
+                </button>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for message in messages %}
+        <p class="flash-msg">⚠ {{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+</header>
+
+<main>
+{% block main %}
+{% endblock %}
+</main>
+
+<footer>
+    <small>{{ AppInfo.complete_title() }}</small>
+</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <hgroup>
+        <h2>404 - Página no encontrada</h2>
+        <p>El recurso que buscas no existe o ha sido eliminado.</p>
+    </hgroup>
+    <button onclick="window.history.back()">
+        <img src="{{ url_for('static', filename='back.svg') }}" width="18" alt="Volver" />
+        Volver
+    </button>
+</article>
+{% endblock %}

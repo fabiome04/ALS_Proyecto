@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <header>
+        <hgroup>
+            <h2>
+                <img src="{{ url_for('sesiones.static', filename='sesion.svg') }}" width="24" alt="Sesión" />
+                Sesión del {{ sesion.fecha }}
+            </h2>
+            <p>
+                {{ alumno.complete_name if alumno else '(alumno eliminado)' }}
+                &middot;
+                {{ materia.nombre if materia else '(materia eliminada)' }}
+            </p>
+        </hgroup>
+        <div class="header-actions">
+            <button onclick="window.location='{{ url_for('sesiones.edit', id=sesion.safe_id) }}'">
+                <img src="{{ url_for('static', filename='edit.svg') }}" width="18" alt="Editar" />
+                Editar
+            </button>
+            {% if alumno %}
+            <button class="secondary" onclick="window.location='{{ url_for('alumnos.see', id=alumno.safe_id) }}'">
+                <img src="{{ url_for('static', filename='back.svg') }}" width="18" alt="Volver" />
+                Volver al alumno
+            </button>
+            {% else %}
+            <button class="secondary" onclick="window.location='{{ url_for('sesiones.list_all') }}'">
+                <img src="{{ url_for('static', filename='back.svg') }}" width="18" alt="Volver" />
+                Volver a sesiones
+            </button>
+            {% endif %}
+        </div>
+    </header>
+
+    <section>
+        {% if sesion.contenido_trabajado %}
+        <h4>Contenido trabajado</h4>
+        <p>{{ sesion.contenido_trabajado }}</p>
+        {% endif %}
+
+        <h4>Valoración del progreso</h4>
+        <table class="tbl-progreso">
+            <tbody>
+                <tr>
+                    <td>Comprensión lectora</td>
+                    <td><span class="progreso-badge">{{ sesion.comprension_lectora }}/5</span></td>
+                </tr>
+                <tr>
+                    <td>Comprensión oral</td>
+                    <td><span class="progreso-badge">{{ sesion.comprension_oral }}/5</span></td>
+                </tr>
+                <tr>
+                    <td>Expresión escrita</td>
+                    <td><span class="progreso-badge">{{ sesion.expresion_escrita }}/5</span></td>
+                </tr>
+                <tr>
+                    <td>Expresión oral</td>
+                    <td><span class="progreso-badge">{{ sesion.expresion_oral }}/5</span></td>
+                </tr>
+                <tr>
+                    <th>Progreso general</th>
+                    <td><span class="progreso-badge progreso-general">{{ sesion.progreso_general }}/5</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        {% if sesion.observaciones %}
+        <h4>Observaciones</h4>
+        <p>{{ sesion.observaciones }}</p>
+        {% endif %}
+
+        {% if sesion.proxima_tarea %}
+        <h4>Próxima tarea</h4>
+        <p>{{ sesion.proxima_tarea }}</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

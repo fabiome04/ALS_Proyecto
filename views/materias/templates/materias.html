@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <header>
+        <hgroup>
+            <h2>
+                <img src="{{ url_for('materias.static', filename='materia.svg') }}" width="24" alt="Materias" />
+                Mis Materias
+            </h2>
+            <p>{{ materias | length }} materia(s) registrada(s)</p>
+        </hgroup>
+        <button onclick="window.location='{{ url_for('materias.add') }}'">
+            <img src="{{ url_for('static', filename='add.svg') }}" width="18" alt="Añadir" />
+            Nueva materia
+        </button>
+    </header>
+
+    {% if materias %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Nivel</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for materia in materias %}
+            {% include "materia_line.html" %}
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p><em>Todavía no tienes materias registradas. ¡Añade la primera!</em></p>
+    {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <header>
+        <hgroup>
+            <h2>
+                <img src="{{ url_for('alumnos.static', filename='alumno.svg') }}" width="24" alt="Alumnos" />
+                Mis Alumnos
+            </h2>
+            <p>{{ alumnos | length }} alumno(s) registrado(s)</p>
+        </hgroup>
+        <button onclick="window.location='{{ url_for('alumnos.add') }}'">
+            <img src="{{ url_for('static', filename='add.svg') }}" width="18" alt="Añadir" />
+            Nuevo alumno
+        </button>
+    </header>
+
+    {% if alumnos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Curso</th>
+                <th>NEAE</th>
+                <th>Sesiones</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alumno in alumnos %}
+            {% include "alumno_line.html" %}
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p><em>Todavía no tienes alumnos registrados. ¡Añade el primero!</em></p>
+    {% endif %}
+</article>
+{% endblock %}

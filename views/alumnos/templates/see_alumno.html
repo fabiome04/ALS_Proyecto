@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <header>
+        <hgroup>
+            <h2>
+                <img src="{{ url_for('alumnos.static', filename='alumno.svg') }}" width="24" alt="Alumno" />
+                {{ alumno.complete_name }}
+            </h2>
+            <p>{{ alumno.curso }} &middot; {{ alumno.edad }} años</p>
+        </hgroup>
+        <div class="header-actions">
+            <button onclick="window.location='{{ url_for('alumnos.edit', id=alumno.safe_id) }}'">
+                <img src="{{ url_for('static', filename='edit.svg') }}" width="18" alt="Editar" />
+                Editar
+            </button>
+            <button class="secondary" onclick="window.location='{{ url_for('alumnos.list_all') }}'">
+                <img src="{{ url_for('static', filename='back.svg') }}" width="18" alt="Volver" />
+                Volver
+            </button>
+        </div>
+    </header>
+
+    <section>
+        <dl>
+            {% if alumno.neae %}
+            <dt>NEAE</dt>
+            <dd>
+                <span class="tag-neae">Sí</span>
+                {% if alumno.descripcion_neae %}— {{ alumno.descripcion_neae }}{% endif %}
+            </dd>
+            {% endif %}
+            {% if alumno.observaciones %}
+            <dt>Observaciones</dt>
+            <dd>{{ alumno.observaciones }}</dd>
+            {% endif %}
+        </dl>
+    </section>
+
+    <section>
+        <h3>Sesiones de seguimiento ({{ alumno.num_sesiones }})</h3>
+        <button onclick="window.location='{{ url_for('sesiones.add', alumno_id=alumno.safe_id) }}'">
+            <img src="{{ url_for('static', filename='add.svg') }}" width="18" alt="Nueva sesión" />
+            Nueva sesión
+        </button>
+
+        {% if sesiones_con_materia %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Materia</th>
+                    <th>Progreso</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sesion, materia in sesiones_con_materia %}
+                <tr>
+                    <td>{{ sesion.fecha }}</td>
+                    <td>{{ materia.nombre if materia else '(materia eliminada)' }}</td>
+                    <td>
+                        <span class="progreso-badge">{{ sesion.progreso_general }}/5</span>
+                    </td>
+                    <td class="acciones">
+                        <button class="bt-tool" onclick="window.location='{{ url_for('sesiones.see', id=sesion.safe_id) }}'">
+                            <img src="{{ url_for('static', filename='see.svg') }}" width="16" alt="Ver" />
+                        </button>
+                        <button class="bt-tool" onclick="window.location='{{ url_for('sesiones.edit', id=sesion.safe_id) }}'">
+                            <img src="{{ url_for('static', filename='edit.svg') }}" width="16" alt="Editar" />
+                        </button>
+                        <button class="bt-tool bt-delete" onclick="window.location='{{ url_for('sesiones.delete', id=sesion.safe_id) }}'">
+                            <img src="{{ url_for('static', filename='delete.svg') }}" width="16" alt="Borrar" />
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p><em>Todavía no hay sesiones de seguimiento para este alumno.</em></p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

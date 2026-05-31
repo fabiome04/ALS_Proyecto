@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <header>
+        <h2>{{ msg }}</h2>
+    </header>
+    <p>{{ explain }}</p>
+    <footer>
+        <form id="frmConfirm" method="POST" action="{{ action_url }}" style="display:none;"></form>
+        <button onclick="document.getElementById('frmConfirm').submit()">
+            <img src="{{ url_for('static', filename='delete.svg') }}" width="18" alt="Confirmar" />
+            {{ action }}
+        </button>
+        <button class="secondary" onclick="window.location='{{ cancel_url }}'">
+            <img src="{{ url_for('static', filename='back.svg') }}" width="18" alt="Cancelar" />
+            {{ cancel }}
+        </button>
+    </footer>
+</article>
+{% endblock %}

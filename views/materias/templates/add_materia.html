@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <hgroup>
+        <h2>
+            <img src="{{ url_for('materias.static', filename='materia.svg') }}" width="24" alt="Materia" />
+            Nueva materia
+        </h2>
+    </hgroup>
+    <form method="POST" action="{{ url_for('materias.add') }}">
+        <div class="grid">
+            <div>
+                <label for="edNombre">Nombre *</label>
+                <input type="text" id="edNombre" name="edNombre" placeholder="Ej: Matemáticas, Lengua..." required />
+            </div>
+            <div>
+                <label for="edNivel">Nivel *</label>
+                <input type="text" id="edNivel" name="edNivel" placeholder="Ej: ESO, Bachillerato, Primaria..." required />
+            </div>
+        </div>
+        <label for="edDescripcion">Descripción</label>
+        <textarea id="edDescripcion" name="edDescripcion" rows="3"
+                  placeholder="Descripción de la materia, objetivos, etc."></textarea>
+        <div class="form-actions">
+            <button type="submit">
+                <img src="{{ url_for('static', filename='add.svg') }}" width="18" alt="Guardar" />
+                Guardar materia
+            </button>
+            <button type="button" class="secondary" onclick="window.location='{{ url_for('materias.list_all') }}'">
+                <img src="{{ url_for('static', filename='back.svg') }}" width="18" alt="Cancelar" />
+                Cancelar
+            </button>
+        </div>
+    </form>
+</article>
+{% endblock %}

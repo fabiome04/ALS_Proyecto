@@ -1,0 +1,120 @@
+/* TutorTrack - Custom styles */
+
+/* Navigation */
+.bt-nav {
+    background: transparent;
+    border: none;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+}
+
+.bt-nav:hover {
+    background: rgba(0,0,0,0.08);
+    border-radius: 4px;
+}
+
+.bt-logout {
+    color: var(--pico-color-red-500, #ef4444);
+}
+
+/* Tool buttons (see/edit/delete in tables) */
+.bt-tool {
+    padding: 0.2rem 0.35rem;
+    margin: 0 0.1rem;
+    min-width: unset;
+    display: inline-flex;
+    align-items: center;
+}
+
+.bt-delete {
+    --pico-background-color: var(--pico-color-red-500, #ef4444);
+    --pico-border-color: var(--pico-color-red-600, #dc2626);
+}
+
+/* Link-style button */
+.bt-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--pico-primary, #1d4ed8);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: inherit;
+}
+
+/* Flash messages */
+.flash-container {
+    margin: 0.5rem 0;
+}
+
+.flash-msg {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    color: #92400e;
+    margin: 0.25rem 0;
+}
+
+/* Table actions column */
+.acciones {
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* NEAE tag */
+.tag-neae {
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Progress badge */
+.progreso-badge {
+    background: #d1fae5;
+    color: #065f46;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.progreso-general {
+    background: #a7f3d0;
+    font-size: 1rem;
+}
+
+/* Header actions row */
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Form actions row */
+.form-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Progress table */
+.tbl-progreso {
+    width: auto;
+    max-width: 400px;
+}
+
+/* Scrollable panel */
+.pnl-scroll {
+    max-height: 500px;
+    overflow-y: auto;
+}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <hgroup>
+        <h2>
+            <img src="{{ url_for('alumnos.static', filename='alumno.svg') }}" width="24" alt="Alumno" />
+            Nuevo alumno
+        </h2>
+    </hgroup>
+    <form method="POST" action="{{ url_for('alumnos.add') }}">
+        <div class="grid">
+            <div>
+                <label for="edNombre">Nombre *</label>
+                <input type="text" id="edNombre" name="edNombre" placeholder="Nombre" required />
+            </div>
+            <div>
+                <label for="edApellidos">Apellidos *</label>
+                <input type="text" id="edApellidos" name="edApellidos" placeholder="Apellidos" required />
+            </div>
+        </div>
+        <div class="grid">
+            <div>
+                <label for="edEdad">Edad *</label>
+                <input type="number" id="edEdad" name="edEdad" min="1" max="120" placeholder="Edad" required />
+            </div>
+            <div>
+                <label for="edCurso">Curso *</label>
+                <input type="text" id="edCurso" name="edCurso" placeholder="Ej: 3º ESO, 2º Bachillerato..." required />
+            </div>
+        </div>
+        <fieldset>
+            <label>
+                <input type="checkbox" id="chkNeae" name="chkNeae" role="switch" />
+                Alumno con NEAE
+            </label>
+        </fieldset>
+        <label for="edDescripcionNeae">Descripción NEAE</label>
+        <textarea id="edDescripcionNeae" name="edDescripcionNeae" rows="2"
+                  placeholder="Descripción de las necesidades específicas (si aplica)"></textarea>
+        <label for="edObservaciones">Observaciones</label>
+        <textarea id="edObservaciones" name="edObservaciones" rows="3"
+                  placeholder="Observaciones generales sobre el alumno"></textarea>
+        <div class="form-actions">
+            <button type="submit">
+                <img src="{{ url_for('static', filename='add.svg') }}" width="18" alt="Guardar" />
+                Guardar alumno
+            </button>
+            <button type="button" class="secondary" onclick="window.location='{{ url_for('alumnos.list_all') }}'">
+                <img src="{{ url_for('static', filename='back.svg') }}" width="18" alt="Cancelar" />
+                Cancelar
+            </button>
+        </div>
+    </form>
+</article>
+{% endblock %}

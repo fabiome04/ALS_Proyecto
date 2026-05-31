@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <hgroup>
+        <h2>
+            <img src="{{ url_for('sesiones.static', filename='sesion.svg') }}" width="24" alt="Sesión" />
+            Nueva sesión de seguimiento
+        </h2>
+    </hgroup>
+    <form method="POST" action="{{ url_for('sesiones.add') }}">
+        <div class="grid">
+            <div>
+                <label for="selAlumno">Alumno *</label>
+                <select id="selAlumno" name="selAlumno" required>
+                    <option value="">-- Selecciona un alumno --</option>
+                    {% for a in alumnos %}
+                    <option value="{{ a.safe_id }}"
+                        {% if alumno_id_preselect == a.safe_id %}selected{% endif %}>
+                        {{ a.complete_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="selMateria">Materia *</label>
+                <select id="selMateria" name="selMateria" required>
+                    <option value="">-- Selecciona una materia --</option>
+                    {% for m in materias %}
+                    <option value="{{ m.safe_id }}">{{ m.nombre }} ({{ m.nivel }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <label for="edFecha">Fecha *</label>
+        <input type="date" id="edFecha" name="edFecha" required />
+        <label for="edContenido">Contenido trabajado</label>
+        <textarea id="edContenido" name="edContenido" rows="3"
+                  placeholder="Describe el contenido trabajado en la sesión"></textarea>
+
+        <h4>Valoración del progreso (1-5)</h4>
+        <div class="grid">
+            <div>
+                <label for="edCL">Comprensión lectora</label>
+                <input type="number" id="edCL" name="edCL" min="1" max="5" value="3" required />
+            </div>
+            <div>
+                <label for="edCO">Comprensión oral</label>
+                <input type="number" id="edCO" name="edCO" min="1" max="5" value="3" required />
+            </div>
+            <div>
+                <label for="edEE">Expresión escrita</label>
+                <input type="number" id="edEE" name="edEE" min="1" max="5" value="3" required />
+            </div>
+            <div>
+                <label for="edEO">Expresión oral</label>
+                <input type="number" id="edEO" name="edEO" min="1" max="5" value="3" required />
+            </div>
+            <div>
+                <label for="edPG"><strong>Progreso general</strong></label>
+                <input type="number" id="edPG" name="edPG" min="1" max="5" value="3" required />
+            </div>
+        </div>
+
+        <label for="edObservaciones">Observaciones</label>
+        <textarea id="edObservaciones" name="edObservaciones" rows="2"
+                  placeholder="Observaciones sobre la sesión"></textarea>
+        <label for="edProximaTarea">Próxima tarea</label>
+        <textarea id="edProximaTarea" name="edProximaTarea" rows="2"
+                  placeholder="Tarea para la próxima sesión"></textarea>
+
+        <div class="form-actions">
+            <button type="submit">
+                <img src="{{ url_for('static', filename='add.svg') }}" width="18" alt="Guardar" />
+                Guardar sesión
+            </button>
+            <button type="button" class="secondary" onclick="window.history.back()">
+                <img src="{{ url_for('static', filename='back.svg') }}" width="18" alt="Cancelar" />
+                Cancelar
+            </button>
+        </div>
+    </form>
+</article>
+{% endblock %}

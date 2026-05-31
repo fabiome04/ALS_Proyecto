@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+    <header>
+        <hgroup>
+            <h2>
+                <img src="{{ url_for('sesiones.static', filename='sesion.svg') }}" width="24" alt="Sesiones" />
+                Mis Sesiones de Seguimiento
+            </h2>
+            <p>{{ sesiones_enriched | length }} sesión(es) registrada(s)</p>
+        </hgroup>
+        <button onclick="window.location='{{ url_for('sesiones.add') }}'">
+            <img src="{{ url_for('static', filename='add.svg') }}" width="18" alt="Añadir" />
+            Nueva sesión
+        </button>
+    </header>
+
+    {% if sesiones_enriched %}
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Alumno</th>
+                <th>Materia</th>
+                <th>Progreso</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sesion, alumno, materia in sesiones_enriched %}
+            {% include "sesion_line.html" %}
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p><em>Todavía no hay sesiones de seguimiento registradas.</em></p>
+    {% endif %}
+</article>
+{% endblock %}
